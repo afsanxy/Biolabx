@@ -340,7 +340,7 @@ with tabs[3], safe():
                 frames.append(df)
                 bar.progress(i / len(queries))
             S.hits = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
-                st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
+            st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
     up = st.file_uploader("Or parse a BLAST XML file", type="xml")
     if up and st.button("Parse XML"):
         S.hits = parse_blast(io.StringIO(up.getvalue().decode()))
