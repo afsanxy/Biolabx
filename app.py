@@ -322,15 +322,25 @@ with tabs[3], safe():
     bdb = st.selectbox("Database", ["nt", "pdbnt"] if prog in ("blastn", "tblastn") else ["nr", "swissprot", "pdb"])
     ev = st.number_input("E-value threshold", 1e-100, 1000.0, 0.01, format="%.2e")
     mx = st.slider("Max hits", 5, 100, 20)
+        run_all = st.toggle(f"Run for all loaded sequences ({len(S.records)})", value=len(S.records) > 1)
     if st.button("🚀 Run BLAST"):
         need = "Protein" if prog in ("blastp", "tblastn") else "nucleotide"
-        if not seq or (typ == "Protein") != (need == "Protein"):
+        queries = [(r.id, clean(str(r.seq))) for r in S.records] if run_all and S.records else [("current_sequence", seq)]
+        queries = [(n, s) for n, s in queries if s and (kind(s) == "Protein") == (need == "Protein")]
+        if not queries:
             st.warning(f"{prog} needs a {need} query. Load one first.")
         else:
             NCBIWWW.email = Entrez.email
-            with st.spinner("NCBI BLAST is running. This can take several minutes..."):
-                with NCBIWWW.qblast(prog, bdb, seq, expect=ev, hitlist_size=mx) as h:
-                    S.hits = parse_blast(h)
+            frames, bar = [], st.progress(0)
+            for i, (name, qseq) in enumerate(queries, 1):
+                with st.spinner(f"BLAST {i}/{len(queries)}: {name}"):
+                    with NCBIWWW.qblast(prog, bdb, f">{name}\n{qseq}", expect=ev, hitlist_size=mx) as h:
+                        df = parse_blast(h)
+                if not df.empty: df["query"] = name
+                frames.append(df)
+                bar.progress(i / len(queries))
+            S.hits = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+            st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
     up = st.file_uploader("Or parse a BLAST XML file", type="xml")
     if up and st.button("Parse XML"):
         S.hits = parse_blast(io.StringIO(up.getvalue().decode()))
