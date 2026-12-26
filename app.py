@@ -24,7 +24,7 @@ from Bio.SeqUtils import MeltingTemp as mt, gc_fraction, molecular_weight
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
 # ================= PAGE, THEME, CSS =================
-st._config.set_option("theme.base", "dark")
+st._config.set_option("theme.base", "light")
 st.set_page_config(page_title="BioLab X", page_icon="🧬", layout="wide")
 st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
@@ -46,6 +46,20 @@ mark{background:#ec4899;color:white;border-radius:3px}
 .seq{font-family:monospace;word-break:break-all;max-height:260px;overflow:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>""", unsafe_allow_html=True)
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap');
+.stApp{background:#FFF8F1 !important;font-family:'Inter',sans-serif !important;color:#2B1A12 !important}
+[data-testid="stSidebar"]{background:#FFF1E6 !important;border-right:1px solid #F2C4A0 !important}
+h1,h2,h3,.title{font-family:'Fraunces',serif !important;color:#2B1A12 !important;background:none !important;-webkit-text-fill-color:#2B1A12 !important}
+.big{color:#C96F4A !important}
+.glass,[data-testid="stExpander"]{background:white !important;border:1px solid #F6DCC8 !important;border-radius:20px !important;box-shadow:0 10px 30px rgba(201,111,74,.08) !important}
+.helix span{background:#F2C4A0 !important;box-shadow:0 0 10px #F2C4A0 !important}
+.helix.b span{background:#C96F4A !important;box-shadow:0 0 10px #C96F4A !important}
+.stButton button,.stDownloadButton button{background:#C96F4A !important;color:white !important;border-radius:999px !important}
+mark{background:#F2C4A0 !important;color:#2B1A12 !important}
+</style>
+""", unsafe_allow_html=True)
 dots = lambda c: f'<div class="helix {c}">' + "".join(
     f'<span style="animation-delay:{-i*.13 - (.8 if c else 0)}s"></span>' for i in range(24)) + "</div>"
 st.markdown(f'<div class="title">🧬 BioLab X</div>{dots("")}{dots("b")}<p>Your neon bioinformatics workbench. Start in the Input tab.</p>', unsafe_allow_html=True)
