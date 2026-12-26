@@ -322,7 +322,7 @@ with tabs[3], safe():
     bdb = st.selectbox("Database", ["nt", "pdbnt"] if prog in ("blastn", "tblastn") else ["nr", "swissprot", "pdb"])
     ev = st.number_input("E-value threshold", 1e-100, 1000.0, 0.01, format="%.2e")
     mx = st.slider("Max hits", 5, 100, 20)
-        run_all = st.toggle(f"Run for all loaded sequences ({len(S.records)})", value=len(S.records) > 1)
+    run_all = st.toggle(f"Run for all loaded sequences ({len(S.records)})", value=len(S.records) > 1)
     if st.button("🚀 Run BLAST"):
         need = "Protein" if prog in ("blastp", "tblastn") else "nucleotide"
         queries = [(r.id, clean(str(r.seq))) for r in S.records] if run_all and S.records else [("current_sequence", seq)]
@@ -340,7 +340,7 @@ with tabs[3], safe():
                 frames.append(df)
                 bar.progress(i / len(queries))
             S.hits = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
-            st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
+                st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
     up = st.file_uploader("Or parse a BLAST XML file", type="xml")
     if up and st.button("Parse XML"):
         S.hits = parse_blast(io.StringIO(up.getvalue().decode()))
