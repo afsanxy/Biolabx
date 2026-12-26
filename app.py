@@ -60,6 +60,28 @@ h1,h2,h3,.title{font-family:'Fraunces',serif !important;color:#2B1A12 !important
 mark{background:#F2C4A0 !important;color:#2B1A12 !important}
 </style>
 """, unsafe_allow_html=True)
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+.stApp{background:radial-gradient(900px 500px at 85% -10%,#E7EFE6,transparent),linear-gradient(#FAF7F0,#F3EEE3) !important;font-family:'Inter',sans-serif !important;color:#14231C !important}
+[data-testid="stSidebar"]{background:#0E2A21 !important;border-right:1px solid #C6A15B !important}
+[data-testid="stSidebar"] *{color:#F3E9D2 !important}
+[data-testid="stHeader"]{background:transparent !important}
+h1,h2,h3,.title{font-family:'Fraunces',serif !important;font-weight:900 !important;letter-spacing:-.02em !important;color:#0E2A21 !important;background:none !important;-webkit-text-fill-color:#0E2A21 !important}
+.big{color:#B08A3E !important}
+.glass,[data-testid="stExpander"]{background:rgba(255,255,255,.82) !important;border:1px solid #E3D5B8 !important;border-radius:22px !important;box-shadow:0 18px 45px rgba(14,42,33,.10) !important;backdrop-filter:blur(10px)}
+textarea,input,[data-baseweb="select"]>div,[data-testid="stFileUploaderDropzone"]{background:white !important;color:#14231C !important;border:1px solid #D8C69A !important;border-radius:14px !important}
+[data-baseweb="tag"]{background:#0E2A21 !important;color:#F3E9D2 !important;border:1px solid #C6A15B !important}
+.stButton button,.stDownloadButton button{background:#0E2A21 !important;color:#F3E9D2 !important;border:1px solid #C6A15B !important;border-radius:999px !important;font-weight:600 !important;letter-spacing:.02em}
+.stButton button:hover{background:#174636 !important;transform:translateY(-1px)}
+.helix span{width:7px !important;height:7px !important;background:#C6A15B !important;box-shadow:0 0 0 3px rgba(198,161,91,.18) !important;border-radius:50% !important}
+.helix.b span{background:#0E2A21 !important;box-shadow:0 0 0 3px rgba(14,42,33,.14) !important}
+mark{background:#EAD9AE !important;color:#0E2A21 !important;border-radius:4px;padding:0 3px}
+.labitems{position:fixed;right:26px;top:110px;display:flex;flex-direction:column;gap:14px;z-index:0;opacity:.9}
+.labitems div{width:52px;height:52px;display:grid;place-items:center;background:white;border:1px solid #E3D5B8;border-radius:16px;box-shadow:0 12px 30px rgba(14,42,33,.10);font-size:24px}
+</style>
+<div class="labitems"><div>⚗️</div><div>🧬</div><div>🔬</div><div>🧪</div></div>
+""", unsafe_allow_html=True)
 dots = lambda c: f'<div class="helix {c}">' + "".join(
     f'<span style="animation-delay:{-i*.13 - (.8 if c else 0)}s"></span>' for i in range(24)) + "</div>"
 st.markdown(f'<div class="title">🧬 BioLab X</div>{dots("")}{dots("b")}<p>Your neon bioinformatics workbench. Start in the Input tab.</p>', unsafe_allow_html=True)
