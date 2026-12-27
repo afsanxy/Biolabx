@@ -24,69 +24,60 @@ from Bio.SeqUtils import MeltingTemp as mt, gc_fraction, molecular_weight
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
 # ================= PAGE, THEME, CSS =================
-st.set_page_config(page_title="BIO//LAB X — Biointelligence", page_icon="🧬", layout="wide")
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#070a09;--panel:#101714;--line:rgba(216,255,225,.12);--mint:#b9ffcf;--acid:#c8ff62;--white:#f5f8f4}
-html,body,[class*="css"],button,input,textarea,label{font-family:'DM Sans',sans-serif}
-.stApp{color:var(--white);background:radial-gradient(ellipse at 12% 0%,rgba(64,130,83,.23),transparent 34%),radial-gradient(ellipse at 90% 10%,rgba(184,255,207,.10),transparent 30%),linear-gradient(145deg,#070a09 0%,#0b100d 55%,#080c0a 100%)}
-[data-testid="stHeader"]{background:transparent}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#101914,#090e0b);border-right:1px solid var(--line)}
-.block-container{padding-top:2.4rem;padding-bottom:4rem;max-width:1500px}
-.brand-kicker{color:var(--acid);font-size:.72rem;font-weight:700;letter-spacing:.27em;text-transform:uppercase;margin-bottom:15px}
-.brand-title{font-family:'Manrope',sans-serif;font-size:clamp(3.3rem,8vw,7.2rem);line-height:.91;font-weight:800;letter-spacing:-.085em;color:var(--white);margin:0;max-width:1000px}
-.brand-title span{color:var(--mint)}
-.brand-subtitle{font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.65;color:#aebbb1;max-width:670px;margin-top:22px}
-.hero-wrap{position:relative;overflow:hidden;padding:clamp(28px,5vw,62px);border:1px solid rgba(201,255,214,.2);border-radius:30px;background:linear-gradient(120deg,rgba(24,43,31,.93),rgba(10,17,13,.94) 62%,rgba(20,35,25,.8));box-shadow:0 25px 90px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.07)}
-.hero-wrap:after{content:"";position:absolute;width:380px;height:380px;right:-90px;top:-150px;border-radius:50%;border:1px solid rgba(200,255,98,.23);box-shadow:0 0 0 35px rgba(200,255,98,.025),0 0 0 75px rgba(200,255,98,.02);pointer-events:none}
-.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-chip{border:1px solid rgba(201,255,214,.2);border-radius:99px;padding:8px 13px;color:#dce9de;font-size:.78rem;background:#ffffff08}
-.stTabs [data-baseweb="tab-list"]{gap:8px;border-bottom:1px solid var(--line);padding:10px 0 14px;flex-wrap:wrap}
-.stTabs [data-baseweb="tab"]{height:44px;border:1px solid transparent;border-radius:12px;padding:0 17px;background:#ffffff06;color:#aab8ad;font-weight:600}
-.stTabs [data-baseweb="tab"]:hover{border-color:rgba(185,255,207,.35);color:var(--white)}
-.stTabs [aria-selected="true"]{background:rgba(185,255,207,.12)!important;border:1px solid rgba(185,255,207,.42)!important;color:var(--mint)!important}
-.glass,[data-testid="stExpander"]{background:linear-gradient(145deg,rgba(25,38,29,.88),rgba(12,19,15,.9));border:1px solid var(--line);border-radius:20px}
-.glass{padding:22px;margin:8px 0;transition:transform .25s,border-color .25s,box-shadow .25s}
-.glass:hover{transform:translateY(-3px);border-color:rgba(200,255,98,.55);box-shadow:0 12px 36px rgba(0,0,0,.24),0 0 24px rgba(200,255,98,.08)}
-.big{font-family:'Manrope',sans-serif;font-size:clamp(1.7rem,3vw,2.6rem);font-weight:800;letter-spacing:-.06em;color:var(--mint);overflow-wrap:anywhere;margin-top:7px}
-h1,h2,h3{font-family:'Manrope',sans-serif!important;letter-spacing:-.045em!important;color:#f3f7f1!important}
-h2{font-size:clamp(1.55rem,2.7vw,2.2rem)!important}
-p,label,[data-testid="stCaptionContainer"]{color:#c0ccc2}
-.stButton button,.stDownloadButton button{min-height:46px;border-radius:13px;border:1px solid rgba(200,255,98,.55);color:#071009;background:linear-gradient(110deg,#c8ff62,#a9f5c2 65%,#e3f5a5);font-weight:800;letter-spacing:.01em;padding:.55rem 1.2rem;box-shadow:0 0 0 1px rgba(200,255,98,.08),0 8px 25px rgba(166,239,135,.13);transition:all .22s ease}
-.stButton button:hover,.stDownloadButton button:hover{color:#050906;transform:translateY(-2px);border-color:#eaffb8;box-shadow:0 0 18px rgba(200,255,98,.38),0 12px 34px rgba(166,239,135,.2)}
-.stTextInput input,.stTextArea textarea,.stNumberInput input,[data-baseweb="select"]>div{background:#0c130f!important;border:1px solid rgba(201,255,214,.18)!important;border-radius:12px!important;color:#f5f8f4!important}
-[data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-[data-testid="stMetric"]{background:#ffffff08;border:1px solid var(--line);padding:16px;border-radius:16px}
-[data-testid="stMetricValue"]{color:var(--mint)}
-[data-testid="stAlert"]{border-radius:14px}
-hr{border-color:var(--line)!important}
-mark{background:var(--acid);color:#071009;border-radius:4px;padding:0 2px}
-.seq{font-family:ui-monospace,monospace;word-break:break-all;max-height:260px;overflow:auto}
-.helix{display:flex;gap:7px;align-items:center;height:15px;margin-top:25px}
-.helix span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #b9ffcf;animation:wave 1.8s ease-in-out infinite}
-.helix.b span{background:var(--acid);box-shadow:0 0 12px #c8ff62;animation-delay:-.9s!important}
-@keyframes wave{50%{transform:translateY(7px) scale(.65);opacity:.5}}
-@media(max-width:700px){.block-container{padding:1.2rem 1rem 3rem}.hero-wrap{border-radius:22px}.stTabs [data-baseweb="tab"]{padding:0 10px;font-size:.78rem}}
+st._config.set_option("theme.base", "light")
+st.set_page_config(page_title="BioLab X", page_icon="🧬", layout="wide")
+st.markdown("""<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--ink:#101b19;--muted:#66736f;--green:#176b55;--line:#e2e9e5;--soft:#f4f8f5;--white:#ffffff}
+html,body,[class*="css"],button,input,textarea{font-family:'DM Sans',sans-serif!important;color:var(--ink)}
+.stApp{background:#fff;color:var(--ink)}
+[data-testid="stAppViewContainer"]{background:linear-gradient(180deg,#fff 0%,#fbfdfb 55%,#f5f9f6 100%)}
+[data-testid="stHeader"]{background:rgba(255,255,255,.92)}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#f7faf8 0%,#eef4f0 100%);border-right:1px solid #dce7e0;box-shadow:8px 0 28px rgba(24,65,48,.045)}
+[data-testid="stSidebar"]>div:first-child{padding-top:1.4rem}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.035em;color:#12241e}
+[data-testid="stSidebar"] label,[data-testid="stSidebar"] p{color:#52635b;font-weight:600}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.8rem}
+h1,h2,h3{font-family:'Manrope',sans-serif!important;font-weight:800!important;letter-spacing:-.045em!important;color:#10251e!important}
+h1{font-size:2.35rem!important} h2{font-size:1.65rem!important} h3{font-size:1.2rem!important}
+p,label,.stCaption{color:#53645c}
+.title{font-family:'Manrope',sans-serif;font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.075em;color:#10251e;line-height:1.02;margin:1rem 0 .4rem}
+.hero-kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#28745c;margin-top:1.2rem}
+.hero-sub{font-size:1.05rem;color:#63736b;font-weight:500;margin:.7rem 0 1.3rem}
+.helix{display:inline-flex;gap:5px;align-items:center;margin:.4rem 0}
+.helix span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1d795f;opacity:.9;animation:wave 1.8s ease-in-out infinite}
+.helix.b span{background:#a5c6b4;animation-delay:-.8s!important}
+@keyframes wave{50%{transform:translateY(8px) scale(.72)}}
+.glass,[data-testid="stExpander"]{background:#fff;border:1px solid #e1eae4;border-radius:16px;box-shadow:0 8px 24px rgba(22,62,44,.045)}
+.glass{padding:18px;margin:7px 0;transition:.2s}
+.glass:hover{border-color:#9bbbab;box-shadow:0 12px 30px rgba(22,62,44,.08);transform:translateY(-2px)}
+.big{font-size:2.1rem;font-weight:800;color:#176b55;overflow-wrap:anywhere;letter-spacing:-.04em}
+/* Premium black action buttons */
+.stButton>button,.stDownloadButton>button{background:#101614!important;color:#fff!important;border:1px solid #101614!important;border-radius:9px!important;font-weight:800!important;letter-spacing:.055em!important;min-height:2.8rem;padding:.55rem 1.15rem!important;box-shadow:0 5px 14px rgba(10,25,18,.12)!important;transition:all .18s ease!important}
+.stButton>button:hover,.stDownloadButton>button:hover{background:#245b48!important;border-color:#245b48!important;color:#fff!important;box-shadow:0 8px 20px rgba(23,107,85,.2)!important;transform:translateY(-1px)}
+.stButton>button:focus,.stDownloadButton>button:focus{color:#fff!important;border-color:#176b55!important;box-shadow:0 0 0 .2rem rgba(23,107,85,.15)!important}
+/* Tabs */
+[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:7px;border-bottom:1px solid #e2e9e5}
+[data-testid="stTabs"] button[role="tab"]{background:#f4f7f5;border:1px solid #e4ebe6;border-radius:8px 8px 0 0;color:#52635b;font-weight:700;padding:.65rem .9rem}
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"]{background:#fff;color:#176b55;border-color:#d7e4dc;border-bottom:2px solid #176b55}
+/* Inputs */
+.stTextInput input,.stNumberInput input,.stTextArea textarea,[data-baseweb="select"]>div{background:#fff!important;border:1px solid #d8e2dc!important;border-radius:9px!important;color:#15251f!important}
+.stTextInput input:focus,.stTextArea textarea:focus{border-color:#6e9b84!important;box-shadow:0 0 0 .15rem rgba(23,107,85,.1)!important}
+.stTextArea textarea{font-family:'SFMono-Regular',Consolas,monospace!important;font-size:17px!important;line-height:1.75!important;letter-spacing:.035em!important;min-height:280px!important;background:#fbfdfb!important;color:#10251e!important}
+[data-testid="stFileUploader"]{background:#fbfdfb;border:1px dashed #b9cfc1;border-radius:12px;padding:.5rem}
+[data-testid="stExpander"] summary{font-weight:700;color:#18382b}
+[data-testid="stDataFrame"]{border:1px solid #e2e9e5;border-radius:12px;overflow:hidden}
+.stCodeBlock pre,.stCode pre,pre{font-size:16px!important;line-height:1.8!important;letter-spacing:.025em!important;border-radius:12px!important}
+.stCodeBlock,.stCode{border:1px solid #e1eae4!important;border-radius:12px!important;background:#f6faf7!important}
+.seq{font-family:Consolas,monospace;font-size:19px;line-height:1.9;letter-spacing:.055em;word-break:break-all;max-height:420px;overflow:auto;color:#173c2d;background:#f6faf7;border:1px solid #dce9e0;border-radius:12px;padding:18px}
+mark{background:#dceee3;color:#15543e;border-radius:3px;padding:0 2px}
+hr{border-color:#e3ebe6!important}
+@media(max-width:700px){.title{font-size:2.8rem}.stTextArea textarea{font-size:15px!important;min-height:250px!important}.stCodeBlock pre,.stCode pre{font-size:14px!important}[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-""", unsafe_allow_html=True)
-
-dots = lambda c: '<div class="helix ' + c + '">' + "".join(
-    f'<span style="animation-delay:{-i*.11 - (.9 if c else 0)}s"></span>' for i in range(26)) + '</div>'
-st.markdown(f"""
-<div class="hero-wrap">
-  <div class="brand-kicker">Independent Bioinformatics Studio / Research Tools</div>
-  <div class="brand-title">BIO<span>//</span>LAB X</div>
-  <div class="brand-subtitle">Turn biological data into clear discoveries. Explore sequences, decode proteins, compare genomes and inspect molecular structures — all in one precision workbench.</div>
-  <div class="hero-meta">
-    <span class="hero-chip">✳ Powered by Biopython</span>
-    <span class="hero-chip">⌁ Sequence intelligence</span>
-    <span class="hero-chip">◈ Molecular visualization</span>
-  </div>
-  {dots("")}{dots("b")}
-</div>
-""", unsafe_allow_html=True)
+</style>""", unsafe_allow_html=True)
+dots = lambda c: f'<div class="helix {c}">' + "".join(
+    f'<span style="animation-delay:{-i*.13 - (.8 if c else 0)}s"></span>' for i in range(24)) + "</div>"
+st.markdown(f'<div class="hero-kicker">MOLECULAR SCIENCE · SEQUENCE INTELLIGENCE</div><div class="title">BioLab X<span style="color:#176b55">.</span></div>{dots("")}{dots("b")}<p class="hero-sub">A precision workspace for sequence analysis, molecular data and discovery.</p>', unsafe_allow_html=True)
 
 # ================= STATE + HELPERS =================
 S = st.session_state
@@ -121,7 +112,7 @@ def cards(items):
         col.markdown(f'<div class="glass">{label}<div class="big">{html.escape(str(value))}</div></div>', unsafe_allow_html=True)
 
 def chart(fig):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(255,255,255,0)", plot_bgcolor="rgba(255,255,255,0)", font=dict(family="DM Sans", color="#243b30"))
     st.plotly_chart(fig, use_container_width=True)
 
 def table(df, name):
@@ -190,7 +181,7 @@ with tabs[0], safe():
                      SeqRecord(Seq(demo.replace("GCC", "GCA")), id="demo3", description="variant")]
         S.tree = "((demo1:0.1,demo3:0.15):0.05,demo2:0.3);"
         load(demo)
-    st.text_area("Paste a DNA, RNA or protein sequence", key="seq", height=160)
+    st.text_area("Paste a DNA, RNA or protein sequence", key="seq", height=300, help="Sequence editor · monospaced display for clearer reading")
     files = st.file_uploader("Upload files (FASTA, GenBank, FASTQ, PDB, BLAST XML, Clustal, Newick)", accept_multiple_files=True)
     if st.button("Load uploaded files") and files:
         new, hits = [], []
@@ -388,8 +379,8 @@ with tabs[3], safe():
 # ================= 5. ALIGNMENT =================
 with tabs[4], safe():
     a, b = st.columns(2)
-    x = clean(a.text_area("Sequence A", seq[:2000]))
-    y = clean(b.text_area("Sequence B"))
+    x = clean(a.text_area("Sequence A", seq[:2000], height=240))
+    y = clean(b.text_area("Sequence B", height=240))
     mode = st.radio("Mode", ["global", "local"], horizontal=True)
     cols = st.columns(4)
     m, mm, go_, ge = [c.number_input(n, value=v) for c, n, v in zip(cols, ["Match", "Mismatch", "Gap open", "Gap extend"], [2.0, -1.0, -5.0, -0.5])]
@@ -469,7 +460,7 @@ with tabs[6], safe():
             st.success("Alignment created. Now press Build tree from alignment.")
     if S.tree:
         tree = Phylo.read(io.StringIO(S.tree), "newick")
-        with plt.style.context("dark_background"):
+        with plt.style.context("default"):
             fig, ax = plt.subplots(figsize=(10, max(4, .35*tree.count_terminals())))
             Phylo.draw(tree, axes=ax, do_show=False)
             png = io.BytesIO(); fig.savefig(png, format="png", dpi=160, bbox_inches="tight"); plt.close(fig)
