@@ -24,67 +24,69 @@ from Bio.SeqUtils import MeltingTemp as mt, gc_fraction, molecular_weight
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
 # ================= PAGE, THEME, CSS =================
-st._config.set_option("theme.base", "light")
-st.set_page_config(page_title="BioLab X", page_icon="🧬", layout="wide")
-st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
-html,body,h1,h2,h3,p,label,button{font-family:'Space Grotesk',sans-serif}
-.stApp{background:radial-gradient(circle at 10% 0%,#3b146655,transparent 45%),radial-gradient(circle at 90% 20%,#06607055,transparent 40%),#080914}
-[data-testid="stSidebar"]{background:#0e0f22e6;border-right:1px solid #a855f7;box-shadow:0 0 25px #a855f755}
-.glass,[data-testid="stExpander"]{background:#ffffff0b;backdrop-filter:blur(14px);border:1px solid #ffffff22;border-radius:18px}
-.glass{padding:18px;margin:6px 0;transition:.25s}
-.glass:hover{transform:translateY(-4px);border-color:#22d3ee;box-shadow:0 0 24px #22d3ee55}
-.big{font-size:2.1rem;font-weight:700;color:#67e8f9;overflow-wrap:anywhere}
-.title{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;background:linear-gradient(90deg,#a855f7,#22d3ee,#ec4899,#a855f7);background-size:300%;-webkit-background-clip:text;color:transparent;animation:flow 6s linear infinite}
-@keyframes flow{to{background-position:300%}}
-.helix span{display:inline-block;width:10px;height:10px;margin:0 5px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3ee;animation:wave 1.6s ease-in-out infinite}
-.helix.b span{background:#ec4899;box-shadow:0 0 10px #ec4899;animation-delay:-.8s!important}
-@keyframes wave{50%{transform:translateY(16px) scale(.6)}}
-.stButton button,.stDownloadButton button{border-radius:12px;border:0;color:white;background:linear-gradient(90deg,#7c3aed,#0891b2,#db2777);box-shadow:0 0 12px #a855f766;transition:.2s}
-.stButton button:hover,.stDownloadButton button:hover{color:white;transform:scale(1.04);box-shadow:0 0 24px #ec4899}
-mark{background:#ec4899;color:white;border-radius:3px}
-.seq{font-family:monospace;word-break:break-all;max-height:260px;overflow:auto}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>""", unsafe_allow_html=True)
+st.set_page_config(page_title="BIO//LAB X — Biointelligence", page_icon="🧬", layout="wide")
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap');
-.stApp{background:#FFF8F1 !important;font-family:'Inter',sans-serif !important;color:#2B1A12 !important}
-[data-testid="stSidebar"]{background:#FFF1E6 !important;border-right:1px solid #F2C4A0 !important}
-h1,h2,h3,.title{font-family:'Fraunces',serif !important;color:#2B1A12 !important;background:none !important;-webkit-text-fill-color:#2B1A12 !important}
-.big{color:#C96F4A !important}
-.glass,[data-testid="stExpander"]{background:white !important;border:1px solid #F6DCC8 !important;border-radius:20px !important;box-shadow:0 10px 30px rgba(201,111,74,.08) !important}
-.helix span{background:#F2C4A0 !important;box-shadow:0 0 10px #F2C4A0 !important}
-.helix.b span{background:#C96F4A !important;box-shadow:0 0 10px #C96F4A !important}
-.stButton button,.stDownloadButton button{background:#C96F4A !important;color:white !important;border-radius:999px !important}
-mark{background:#F2C4A0 !important;color:#2B1A12 !important}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#070a09;--panel:#101714;--line:rgba(216,255,225,.12);--mint:#b9ffcf;--acid:#c8ff62;--white:#f5f8f4}
+html,body,[class*="css"],button,input,textarea,label{font-family:'DM Sans',sans-serif}
+.stApp{color:var(--white);background:radial-gradient(ellipse at 12% 0%,rgba(64,130,83,.23),transparent 34%),radial-gradient(ellipse at 90% 10%,rgba(184,255,207,.10),transparent 30%),linear-gradient(145deg,#070a09 0%,#0b100d 55%,#080c0a 100%)}
+[data-testid="stHeader"]{background:transparent}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#101914,#090e0b);border-right:1px solid var(--line)}
+.block-container{padding-top:2.4rem;padding-bottom:4rem;max-width:1500px}
+.brand-kicker{color:var(--acid);font-size:.72rem;font-weight:700;letter-spacing:.27em;text-transform:uppercase;margin-bottom:15px}
+.brand-title{font-family:'Manrope',sans-serif;font-size:clamp(3.3rem,8vw,7.2rem);line-height:.91;font-weight:800;letter-spacing:-.085em;color:var(--white);margin:0;max-width:1000px}
+.brand-title span{color:var(--mint)}
+.brand-subtitle{font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.65;color:#aebbb1;max-width:670px;margin-top:22px}
+.hero-wrap{position:relative;overflow:hidden;padding:clamp(28px,5vw,62px);border:1px solid rgba(201,255,214,.2);border-radius:30px;background:linear-gradient(120deg,rgba(24,43,31,.93),rgba(10,17,13,.94) 62%,rgba(20,35,25,.8));box-shadow:0 25px 90px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.07)}
+.hero-wrap:after{content:"";position:absolute;width:380px;height:380px;right:-90px;top:-150px;border-radius:50%;border:1px solid rgba(200,255,98,.23);box-shadow:0 0 0 35px rgba(200,255,98,.025),0 0 0 75px rgba(200,255,98,.02);pointer-events:none}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-chip{border:1px solid rgba(201,255,214,.2);border-radius:99px;padding:8px 13px;color:#dce9de;font-size:.78rem;background:#ffffff08}
+.stTabs [data-baseweb="tab-list"]{gap:8px;border-bottom:1px solid var(--line);padding:10px 0 14px;flex-wrap:wrap}
+.stTabs [data-baseweb="tab"]{height:44px;border:1px solid transparent;border-radius:12px;padding:0 17px;background:#ffffff06;color:#aab8ad;font-weight:600}
+.stTabs [data-baseweb="tab"]:hover{border-color:rgba(185,255,207,.35);color:var(--white)}
+.stTabs [aria-selected="true"]{background:rgba(185,255,207,.12)!important;border:1px solid rgba(185,255,207,.42)!important;color:var(--mint)!important}
+.glass,[data-testid="stExpander"]{background:linear-gradient(145deg,rgba(25,38,29,.88),rgba(12,19,15,.9));border:1px solid var(--line);border-radius:20px}
+.glass{padding:22px;margin:8px 0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.glass:hover{transform:translateY(-3px);border-color:rgba(200,255,98,.55);box-shadow:0 12px 36px rgba(0,0,0,.24),0 0 24px rgba(200,255,98,.08)}
+.big{font-family:'Manrope',sans-serif;font-size:clamp(1.7rem,3vw,2.6rem);font-weight:800;letter-spacing:-.06em;color:var(--mint);overflow-wrap:anywhere;margin-top:7px}
+h1,h2,h3{font-family:'Manrope',sans-serif!important;letter-spacing:-.045em!important;color:#f3f7f1!important}
+h2{font-size:clamp(1.55rem,2.7vw,2.2rem)!important}
+p,label,[data-testid="stCaptionContainer"]{color:#c0ccc2}
+.stButton button,.stDownloadButton button{min-height:46px;border-radius:13px;border:1px solid rgba(200,255,98,.55);color:#071009;background:linear-gradient(110deg,#c8ff62,#a9f5c2 65%,#e3f5a5);font-weight:800;letter-spacing:.01em;padding:.55rem 1.2rem;box-shadow:0 0 0 1px rgba(200,255,98,.08),0 8px 25px rgba(166,239,135,.13);transition:all .22s ease}
+.stButton button:hover,.stDownloadButton button:hover{color:#050906;transform:translateY(-2px);border-color:#eaffb8;box-shadow:0 0 18px rgba(200,255,98,.38),0 12px 34px rgba(166,239,135,.2)}
+.stTextInput input,.stTextArea textarea,.stNumberInput input,[data-baseweb="select"]>div{background:#0c130f!important;border:1px solid rgba(201,255,214,.18)!important;border-radius:12px!important;color:#f5f8f4!important}
+[data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+[data-testid="stMetric"]{background:#ffffff08;border:1px solid var(--line);padding:16px;border-radius:16px}
+[data-testid="stMetricValue"]{color:var(--mint)}
+[data-testid="stAlert"]{border-radius:14px}
+hr{border-color:var(--line)!important}
+mark{background:var(--acid);color:#071009;border-radius:4px;padding:0 2px}
+.seq{font-family:ui-monospace,monospace;word-break:break-all;max-height:260px;overflow:auto}
+.helix{display:flex;gap:7px;align-items:center;height:15px;margin-top:25px}
+.helix span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #b9ffcf;animation:wave 1.8s ease-in-out infinite}
+.helix.b span{background:var(--acid);box-shadow:0 0 12px #c8ff62;animation-delay:-.9s!important}
+@keyframes wave{50%{transform:translateY(7px) scale(.65);opacity:.5}}
+@media(max-width:700px){.block-container{padding:1.2rem 1rem 3rem}.hero-wrap{border-radius:22px}.stTabs [data-baseweb="tab"]{padding:0 10px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 """, unsafe_allow_html=True)
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
-.stApp{background:radial-gradient(900px 500px at 85% -10%,#E7EFE6,transparent),linear-gradient(#FAF7F0,#F3EEE3) !important;font-family:'Inter',sans-serif !important;color:#14231C !important}
-[data-testid="stSidebar"]{background:#0E2A21 !important;border-right:1px solid #C6A15B !important}
-[data-testid="stSidebar"] *{color:#F3E9D2 !important}
-[data-testid="stHeader"]{background:transparent !important}
-h1,h2,h3,.title{font-family:'Fraunces',serif !important;font-weight:900 !important;letter-spacing:-.02em !important;color:#0E2A21 !important;background:none !important;-webkit-text-fill-color:#0E2A21 !important}
-.big{color:#B08A3E !important}
-.glass,[data-testid="stExpander"]{background:rgba(255,255,255,.82) !important;border:1px solid #E3D5B8 !important;border-radius:22px !important;box-shadow:0 18px 45px rgba(14,42,33,.10) !important;backdrop-filter:blur(10px)}
-textarea,input,[data-baseweb="select"]>div,[data-testid="stFileUploaderDropzone"]{background:white !important;color:#14231C !important;border:1px solid #D8C69A !important;border-radius:14px !important}
-[data-baseweb="tag"]{background:#0E2A21 !important;color:#F3E9D2 !important;border:1px solid #C6A15B !important}
-.stButton button,.stDownloadButton button{background:#0E2A21 !important;color:#F3E9D2 !important;border:1px solid #C6A15B !important;border-radius:999px !important;font-weight:600 !important;letter-spacing:.02em}
-.stButton button:hover{background:#174636 !important;transform:translateY(-1px)}
-.helix span{width:7px !important;height:7px !important;background:#C6A15B !important;box-shadow:0 0 0 3px rgba(198,161,91,.18) !important;border-radius:50% !important}
-.helix.b span{background:#0E2A21 !important;box-shadow:0 0 0 3px rgba(14,42,33,.14) !important}
-mark{background:#EAD9AE !important;color:#0E2A21 !important;border-radius:4px;padding:0 3px}
-.labitems{position:fixed;right:26px;top:110px;display:flex;flex-direction:column;gap:14px;z-index:0;opacity:.9}
-.labitems div{width:52px;height:52px;display:grid;place-items:center;background:white;border:1px solid #E3D5B8;border-radius:16px;box-shadow:0 12px 30px rgba(14,42,33,.10);font-size:24px}
-</style>
-<div class="labitems"><div>⚗️</div><div>🧬</div><div>🔬</div><div>🧪</div></div>
+
+dots = lambda c: '<div class="helix ' + c + '">' + "".join(
+    f'<span style="animation-delay:{-i*.11 - (.9 if c else 0)}s"></span>' for i in range(26)) + '</div>'
+st.markdown(f"""
+<div class="hero-wrap">
+  <div class="brand-kicker">Independent Bioinformatics Studio / Research Tools</div>
+  <div class="brand-title">BIO<span>//</span>LAB X</div>
+  <div class="brand-subtitle">Turn biological data into clear discoveries. Explore sequences, decode proteins, compare genomes and inspect molecular structures — all in one precision workbench.</div>
+  <div class="hero-meta">
+    <span class="hero-chip">✳ Powered by Biopython</span>
+    <span class="hero-chip">⌁ Sequence intelligence</span>
+    <span class="hero-chip">◈ Molecular visualization</span>
+  </div>
+  {dots("")}{dots("b")}
+</div>
 """, unsafe_allow_html=True)
-dots = lambda c: f'<div class="helix {c}">' + "".join(
-    f'<span style="animation-delay:{-i*.13 - (.8 if c else 0)}s"></span>' for i in range(24)) + "</div>"
-st.markdown(f'<div class="title">🧬 BioLab X</div>{dots("")}{dots("b")}<p>Your neon bioinformatics workbench. Start in the Input tab.</p>', unsafe_allow_html=True)
 
 # ================= STATE + HELPERS =================
 S = st.session_state
@@ -358,25 +360,15 @@ with tabs[3], safe():
     bdb = st.selectbox("Database", ["nt", "pdbnt"] if prog in ("blastn", "tblastn") else ["nr", "swissprot", "pdb"])
     ev = st.number_input("E-value threshold", 1e-100, 1000.0, 0.01, format="%.2e")
     mx = st.slider("Max hits", 5, 100, 20)
-    run_all = st.toggle(f"Run for all loaded sequences ({len(S.records)})", value=len(S.records) > 1)
     if st.button("🚀 Run BLAST"):
         need = "Protein" if prog in ("blastp", "tblastn") else "nucleotide"
-        queries = [(r.id, clean(str(r.seq))) for r in S.records] if run_all and S.records else [("current_sequence", seq)]
-        queries = [(n, s) for n, s in queries if s and (kind(s) == "Protein") == (need == "Protein")]
-        if not queries:
+        if not seq or (typ == "Protein") != (need == "Protein"):
             st.warning(f"{prog} needs a {need} query. Load one first.")
         else:
             NCBIWWW.email = Entrez.email
-            frames, bar = [], st.progress(0)
-            for i, (name, qseq) in enumerate(queries, 1):
-                with st.spinner(f"BLAST {i}/{len(queries)}: {name}"):
-                    with NCBIWWW.qblast(prog, bdb, f">{name}\n{qseq}", expect=ev, hitlist_size=mx) as h:
-                        df = parse_blast(h)
-                if not df.empty: df["query"] = name
-                frames.append(df)
-                bar.progress(i / len(queries))
-            S.hits = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
-            st.success(f"Done: {len(queries)} sequences, {len(S.hits)} hits")
+            with st.spinner("NCBI BLAST is running. This can take several minutes..."):
+                with NCBIWWW.qblast(prog, bdb, seq, expect=ev, hitlist_size=mx) as h:
+                    S.hits = parse_blast(h)
     up = st.file_uploader("Or parse a BLAST XML file", type="xml")
     if up and st.button("Parse XML"):
         S.hits = parse_blast(io.StringIO(up.getvalue().decode()))
