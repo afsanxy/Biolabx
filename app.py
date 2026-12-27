@@ -33,11 +33,21 @@ html,body,[class*="css"],button,input,textarea{font-family:'DM Sans',sans-serif!
 .stApp{background:#fff;color:var(--ink)}
 [data-testid="stAppViewContainer"]{background:linear-gradient(180deg,#fff 0%,#fbfdfb 55%,#f5f9f6 100%)}
 [data-testid="stHeader"]{background:rgba(255,255,255,.92)}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#f7faf8 0%,#eef4f0 100%);border-right:1px solid #dce7e0;box-shadow:8px 0 28px rgba(24,65,48,.045)}
-[data-testid="stSidebar"]>div:first-child{padding-top:1.4rem}
-[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.035em;color:#12241e}
-[data-testid="stSidebar"] label,[data-testid="stSidebar"] p{color:#52635b;font-weight:600}
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.8rem}
+/* Completely restyled research-control sidebar */
+[data-testid="stSidebar"]{background:#ffffff!important;border-right:1px solid #d7e4dc!important;box-shadow:10px 0 34px rgba(16,48,34,.09)!important}
+[data-testid="stSidebar"]>div:first-child{padding:1.1rem .9rem 2rem!important}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.72rem!important}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{font-family:'Manrope',sans-serif!important;font-weight:900!important;letter-spacing:-.045em!important;color:#103d2d!important}
+[data-testid="stSidebar"] label{color:#203c30!important;font-weight:750!important;font-size:.88rem!important}
+[data-testid="stSidebar"] p,[data-testid="stSidebar"] .stCaption{color:#64766c!important;font-weight:600!important}
+[data-testid="stSidebar"] [data-testid="stTextInput"] input,[data-testid="stSidebar"] [data-baseweb="select"]>div{background:#f6faf7!important;border:1px solid #cbdcd1!important;border-radius:9px!important}
+[data-testid="stSidebar"] [data-testid="stCheckbox"]{padding:.22rem .35rem!important;border:1px solid #e2ebe5!important;border-radius:8px!important;background:#f9fcfa!important}
+[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"]{background:#176b55!important}
+.sidebar-brand{padding:17px 15px;margin:0 0 18px;background:linear-gradient(145deg,#103d2d,#1c6248);border-radius:14px;color:white;box-shadow:0 10px 24px rgba(16,61,45,.18)}
+.sidebar-brand .sb-eyebrow{font-size:9px;letter-spacing:.2em;font-weight:900;color:#b9d8c6}
+.sidebar-brand .sb-title{font-family:Manrope,sans-serif;font-size:23px;line-height:1.05;font-weight:900;letter-spacing:-.05em;color:white;margin:8px 0}
+.sidebar-brand .sb-copy{font-size:11px;line-height:1.5;color:#e0eee5}
+.sidebar-section{padding:8px 10px;margin:10px 0 2px;border-left:3px solid #176b55;background:#f1f7f3;color:#174b37;font-size:10px;letter-spacing:.15em;font-weight:900;text-transform:uppercase}
 h1,h2,h3{font-family:'Manrope',sans-serif!important;font-weight:800!important;letter-spacing:-.045em!important;color:#10251e!important}
 h1{font-size:2.35rem!important} h2{font-size:1.65rem!important} h3{font-size:1.2rem!important}
 p,label,.stCaption{color:#53645c}
@@ -53,8 +63,9 @@ p,label,.stCaption{color:#53645c}
 .glass:hover{border-color:#9bbbab;box-shadow:0 12px 30px rgba(22,62,44,.08);transform:translateY(-2px)}
 .big{font-size:2.1rem;font-weight:800;color:#176b55;overflow-wrap:anywhere;letter-spacing:-.04em}
 /* Premium black action buttons */
-.stButton>button,.stDownloadButton>button{background:#101614!important;color:#fff!important;border:1px solid #101614!important;border-radius:9px!important;font-weight:800!important;letter-spacing:.055em!important;min-height:2.8rem;padding:.55rem 1.15rem!important;box-shadow:0 5px 14px rgba(10,25,18,.12)!important;transition:all .18s ease!important}
-.stButton>button:hover,.stDownloadButton>button:hover{background:#245b48!important;border-color:#245b48!important;color:#fff!important;box-shadow:0 8px 20px rgba(23,107,85,.2)!important;transform:translateY(-1px)}
+.stButton>button,.stDownloadButton>button,[data-testid="stBaseButton-primary"],[data-testid="stBaseButton-secondary"]{background:#101614!important;color:#ffffff!important;border:1px solid #101614!important;border-radius:9px!important;font-weight:900!important;letter-spacing:.055em!important;min-height:2.9rem!important;padding:.6rem 1.15rem!important;box-shadow:0 5px 14px rgba(10,25,18,.16)!important;transition:all .18s ease!important;opacity:1!important}
+.stButton>button *, .stDownloadButton>button *,[data-testid="stBaseButton-primary"] *,[data-testid="stBaseButton-secondary"] *{color:#ffffff!important;fill:#ffffff!important;font-weight:900!important;opacity:1!important}
+.stButton>button:hover,.stDownloadButton>button:hover,[data-testid="stBaseButton-primary"]:hover,[data-testid="stBaseButton-secondary"]:hover{background:#245b48!important;border-color:#245b48!important;color:#fff!important;box-shadow:0 8px 20px rgba(23,107,85,.2)!important;transform:translateY(-1px)}
 .stButton>button:focus,.stDownloadButton>button:focus{color:#fff!important;border-color:#176b55!important;box-shadow:0 0 0 .2rem rgba(23,107,85,.15)!important}
 /* Tabs */
 [data-testid="stTabs"] [data-baseweb="tab-list"]{gap:7px;border-bottom:1px solid #e2e9e5}
@@ -63,7 +74,7 @@ p,label,.stCaption{color:#53645c}
 /* Inputs */
 .stTextInput input,.stNumberInput input,.stTextArea textarea,[data-baseweb="select"]>div{background:#fff!important;border:1px solid #d8e2dc!important;border-radius:9px!important;color:#15251f!important}
 .stTextInput input:focus,.stTextArea textarea:focus{border-color:#6e9b84!important;box-shadow:0 0 0 .15rem rgba(23,107,85,.1)!important}
-.stTextArea textarea{font-family:'SFMono-Regular',Consolas,monospace!important;font-size:17px!important;line-height:1.75!important;letter-spacing:.035em!important;min-height:280px!important;background:#fbfdfb!important;color:#10251e!important}
+.stTextArea textarea{font-family:'SFMono-Regular',Consolas,monospace!important;font-size:21px!important;font-weight:800!important;line-height:1.85!important;letter-spacing:.055em!important;min-height:340px!important;background:#fbfdfb!important;color:#10251e!important;-webkit-text-fill-color:#10251e!important}
 [data-testid="stFileUploader"]{background:#fbfdfb;border:1px dashed #b9cfc1;border-radius:12px;padding:.5rem}
 [data-testid="stExpander"] summary{font-weight:700;color:#18382b}
 [data-testid="stDataFrame"]{border:1px solid #e2e9e5;border-radius:12px;overflow:hidden}
@@ -72,7 +83,7 @@ p,label,.stCaption{color:#53645c}
 .seq{font-family:Consolas,monospace;font-size:19px;line-height:1.9;letter-spacing:.055em;word-break:break-all;max-height:420px;overflow:auto;color:#173c2d;background:#f6faf7;border:1px solid #dce9e0;border-radius:12px;padding:18px}
 mark{background:#dceee3;color:#15543e;border-radius:3px;padding:0 2px}
 hr{border-color:#e3ebe6!important}
-@media(max-width:700px){.title{font-size:2.8rem}.stTextArea textarea{font-size:15px!important;min-height:250px!important}.stCodeBlock pre,.stCode pre{font-size:14px!important}[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:3px}}
+@media(max-width:700px){.title{font-size:2.8rem}.stTextArea textarea{font-size:19px!important;font-weight:800!important;min-height:300px!important}.stCodeBlock pre,.stCode pre{font-size:14px!important}[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>""", unsafe_allow_html=True)
 dots = lambda c: f'<div class="helix {c}">' + "".join(
@@ -157,15 +168,19 @@ def parse_blast(handle):
 
 # ================= SIDEBAR =================
 with st.sidebar:
-    st.header("⚙️ Customize")
+    st.markdown("<div class='sidebar-brand'><div class='sb-eyebrow'>BIOLAB X · RESEARCH CONTROL</div><div class='sb-title'>Control<br>Centre</div><div class='sb-copy'>Configure molecular analysis, sequence parameters and research preferences.</div></div>", unsafe_allow_html=True)
+    st.markdown("<div class='sidebar-section'>01 / NCBI connection</div>", unsafe_allow_html=True)
     Entrez.email = st.text_input("Your email (required by NCBI)")
-    st.caption("Analyses to run")
+    st.markdown("<div class='sidebar-section'>02 / Analysis modules</div>", unsafe_allow_html=True)
+    st.caption("Select the analyses to run")
     run = [n for n in ["Basics", "Strands", "Translation", "ORFs", "Protein", "Codons", "Motif", "Restriction"] if st.checkbox(n, True)]
+    st.markdown("<div class='sidebar-section'>03 / Parameters</div>", unsafe_allow_html=True)
     tables = CodonTable.unambiguous_dna_by_id
     code = st.selectbox("Genetic code", list(tables), format_func=lambda i: f"{i}: {tables[i].names[0]}")
     enzymes = st.multiselect("Restriction enzymes", sorted(str(e) for e in Restriction.CommOnly), ["EcoRI", "BamHI", "HindIII"])
     min_orf = st.slider("Minimum ORF length (aa)", 5, 500, 30)
     window = st.slider("GC window (bases)", 10, 500, 50)
+    st.markdown("<div class='sidebar-section'>04 / Visualization</div>", unsafe_allow_html=True)
     c1 = st.color_picker("Chart color 1", "#22d3ee")
     c2 = st.color_picker("Chart color 2", "#ec4899")
     raw = st.toggle("Show raw data")
@@ -174,7 +189,8 @@ tabs = st.tabs(["📥 Input", "🔬 Analysis", "📂 Files", "🚀 BLAST", "🧩
 
 # ================= 1. INPUT =================
 with tabs[0], safe():
-    if st.button("✨ Load demo data"):
+    st.markdown("<div class='sidebar-section'>01 / Start with a sample</div>", unsafe_allow_html=True)
+    if st.button("LOAD DEMO SEQUENCE", type="primary", use_container_width=True):
         demo = "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGGAATTCGGATCCATGAAAGCTTTTGTTCTGGCAGCTGCAGCTAAATAG"
         S.records = [SeqRecord(Seq(demo), id="demo1", description="demo gene"),
                      SeqRecord(Seq(demo[:60]), id="demo2", description="truncated"),
@@ -183,7 +199,7 @@ with tabs[0], safe():
         load(demo)
     st.text_area("Paste a DNA, RNA or protein sequence", key="seq", height=300, help="Sequence editor · monospaced display for clearer reading")
     files = st.file_uploader("Upload files (FASTA, GenBank, FASTQ, PDB, BLAST XML, Clustal, Newick)", accept_multiple_files=True)
-    if st.button("Load uploaded files") and files:
+    if st.button("LOAD UPLOADED FILES", type="primary", use_container_width=True) and files:
         new, hits = [], []
         for f in files:
             with safe():
